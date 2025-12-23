@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pokretanje prezentacije</title>
+<link rel="stylesheet" href="Prezentacija/css/styles.css" />
+
+<style>
+/* Blagi dodatni stil samo za ovu stranicu */
+.fullscreen-message {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-image: url('Prezentacija/assets/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.fullscreen-overlay {
+    background: rgba(0,0,0,0.6);
+    padding: 40px;
+    border-radius: 12px;
+    max-width: 600px;
+}
+
+.fullscreen-overlay h1, 
+.fullscreen-overlay p {
+    color: #fff;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<main>
+    <section class="fullscreen-message" id="initialScreen">
+        <div class="fullscreen-overlay">
+            <h1>Molim vas pritisnite F11 za ispravno pokretanje prezentacije!</h1>
+            <p>(Prijedlog: ugasiti svjetlo i nastavnica neka sjedne u zadnje klupe radi boljeg pregleda, hvala!)</p>
+        </div>
+    </section>
+
+    <section class="fullscreen-message hidden" id="thankYouScreen">
+        <div class="fullscreen-overlay">
+            <h1>Hvala!</h1>
+            <p>Uživajte u prezentaciji…</p>
+        </div>
+    </section>
+</main>
+
+<script>
+function checkIfBrowserFullscreen() {
+    // When user presses F11, innerHeight becomes almost equal to screen height
+    const fullscreen = window.innerHeight >= screen.height - 5;
+
+    if (fullscreen) {
+        document.getElementById("initialScreen").classList.add("hidden");
+        document.getElementById("thankYouScreen").classList.remove("hidden");
+
+        setTimeout(() => {
+            window.location.href = "Prezentacija/index.html";
+        }, 1500);
+    }
+}
+
+// Run check on resize (F11 causes a resize event)
+window.addEventListener("resize", checkIfBrowserFullscreen);
+
+// Also check once on page load
+checkIfBrowserFullscreen();
+</script>
+
+
+</body>
+</html>
